@@ -1,0 +1,40 @@
+# User data, encrypted API keys, settings, cache, and logs (never commit)
+**/data/
+provider.json
+settings.json
+api_keys.json
+.env
+.env.*
+
+# Bundled runtimes, models, and third-party binaries
+vendor/
+models/
+app/python/
+app/wm/
+*.onnx
+*.bin
+*.pt
+*.dll
+*.exe
+
+# Media and test artifacts
+tests/media/
+*.mkv
+*.mp4
+*.avi
+*.ts
+*.m2ts
+*.mov
+*.webm
+*.srt
+*.ass
+*.tiro.json
+
+# Python / build / IDE caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+*.tmp

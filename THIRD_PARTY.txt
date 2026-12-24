@@ -1,0 +1,61 @@
+THIRD-PARTY SOFTWARE AND MODELS IN TIRO
+第三方软件与模型
+
+Tiro is distributed together with the following software and models. Each remains under its own licence; the
+licence texts that came with each package are kept inside the folder named. Where a licence requires the source
+code to be available, it is available from the address given.
+
+PROGRAM RUNTIME
+- Python 3.12 (embedded distribution; Tiro.exe is Python's signed pythonw.exe renamed)
+  Python Software Foundation License 2.0. https://www.python.org/  — app\python\LICENSE.txt
+- Tcl/Tk 8.6 and tkinter (window toolkit, from python.org's Windows installer for Python 3.12.10)
+  Tcl/Tk licence (BSD-style). https://www.tcl-lang.org/software/tcltk/license.html — app\python\tcl\tcl8.6\license.terms
+- FFmpeg (app\ffmpeg.exe, build N-127621-g270e18c36 from github.com/zhongfly/mpv-winbuild, 2026-10-18)
+  GNU General Public License (GPL) build. Source: https://ffmpeg.org/download.html and
+  https://github.com/zhongfly/mpv-winbuild . Tiro runs it as a separate program.
+
+SPEECH RECOGNITION
+- faster-whisper 1.2.1 — MIT License. https://github.com/SYSTRAN/faster-whisper
+- CTranslate2 4.8.3 — MIT License. https://github.com/OpenNMT/CTranslate2
+- Whisper large-v3-turbo model (models\whisper-large-v3-turbo; OpenAI's model converted to CTranslate2 format by
+  Mobius Labs) — MIT License. https://huggingface.co/openai/whisper-large-v3-turbo ,
+  https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo
+- NVIDIA CUDA libraries: cuBLAS 12.9, NVRTC 12.9, cuDNN 9.27 (app\python\Lib\site-packages\nvidia)
+  NVIDIA proprietary licence (NVIDIA Software License Agreement / CUDA EULA), redistributed as permitted for
+  applications; licence texts in each nvidia_*.dist-info\License.txt. https://docs.nvidia.com/cuda/eula/
+
+SPEAKER SEPARATION (where a new subtitle line starts)
+- sherpa-onnx 1.13.8 (and sherpa-onnx-core) — Apache License 2.0. https://github.com/k2-fsa/sherpa-onnx
+- ONNX Runtime 1.31.0 — MIT License. https://github.com/microsoft/onnxruntime
+- pyannote segmentation-3.0 model, ONNX export by the sherpa-onnx project
+  (models\diarization\segmentation-pyannote-3.0) — MIT License, Copyright (c) 2022 CNRS; licence text in that
+  folder. https://huggingface.co/pyannote/segmentation-3.0
+- NVIDIA NeMo TitaNet-Small speaker-embedding model, ONNX export by the sherpa-onnx project
+  (models\diarization\embedding-titanet-small, from the sherpa-onnx "speaker-recongition-models" release,
+  file nemo_en_titanet_small.onnx) — Creative Commons Attribution 4.0 (CC-BY-4.0), NVIDIA.
+  https://catalog.ngc.nvidia.com/orgs/nvidia/teams/nemo/models/titanet_small ,
+  https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models
+
+WATERMARK REMOVAL
+- LaMa (big-lama) inpainting model, exported to ONNX for Tiro (models\lama\lama_mmdft2_op17.onnx, from the
+  TorchScript big-lama.pt published at github.com/Sanster/models) — Apache License 2.0, Samsung AI Center.
+  https://github.com/advimman/lama
+- ONNX Runtime GPU 1.29.0, CUDA 12 build (app\wm\ort) — MIT License. https://github.com/microsoft/onnxruntime
+- NVIDIA CUDA runtime 12.9 (app\wm\cuda\cudart64_12.dll) — NVIDIA CUDA EULA; licence text
+  app\wm\cuda\cudart_License.txt. https://docs.nvidia.com/cuda/eula/
+
+PYTHON PACKAGES (app\python\Lib\site-packages; licence files in each *.dist-info folder)
+- NumPy 2.5.4 — BSD-3-Clause (with bundled 0BSD, MIT, Zlib, CC0 parts)
+- PyAV 19.0.1 — BSD-3-Clause (bundles FFmpeg libraries under LGPL/GPL, in av.libs)
+- huggingface_hub 2.2.0, hf_xet 1.7.0, tokenizers 0.23.3, flatbuffers 25.12.19 — Apache License 2.0
+- packaging 26.3 — Apache-2.0 OR BSD-2-Clause
+- protobuf 7.36.2 — BSD-3-Clause
+- anyio 4.15.1, h11 0.16.0, filelock 4.2.4, truststore 0.10.5, PyYAML 6.0.3 — MIT License
+- httpx2 2.14.0, httpcore2 2.14.0, idna 3.20, click 8.5.0, fsspec 2026.9.0, colorama 0.4.6 — BSD-3-Clause
+- tqdm 4.70.1 — MPL-2.0 AND MIT
+- typing_extensions 4.16.0 — PSF-2.0
+
+TRANSLATION SERVICES
+Tiro contains no translation model. It sends transcript text to the service the user chooses (Anthropic, OpenAI,
+Google Gemini, DeepSeek or another OpenAI-compatible service) with the user's own key, under that service's
+terms.

@@ -1,0 +1,46 @@
+[project]
+name = "tiro"
+version = "0.1.0"
+description = "Local GPU speech recognition, speaker-aware AI subtitle translation, and LaMa watermark removal for video."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [{ name = "Hogan Tong" }]
+keywords = ["subtitles", "whisper", "diarization", "translation", "watermark-removal", "video"]
+dependencies = [
+    "numpy>=2.0",
+    "faster-whisper>=1.2",
+    "sherpa-onnx>=1.13",
+    "onnxruntime>=1.20",
+    "pywebview>=5.0; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "Pillow>=10.0",
+]
+
+[project.scripts]
+tiro = "tiro_subs.webui:main"
+tiro-cli = "tiro_subs.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Tonguso/Tiro"
+Issues = "https://github.com/Tonguso/Tiro/issues"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src/subs"}
+
+[tool.setuptools.packages.find]
+where = ["src/subs"]
+
+[tool.setuptools.package-data]
+tiro_subs = ["config_dialog.ps1", "web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

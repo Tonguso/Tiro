@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiro</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="booting">
+
+<header class="bar">
+  <svg class="dm logo" data-t="TIRO" data-h="16" role="img" aria-label="Tiro"></svg>
+  <span class="sp"></span>
+  <button class="circ i" id="gear" data-tip-key="ui.settings" aria-label="Settings">&#xE713;</button>
+</header>
+
+<!-- ============ MAIN ============ -->
+<main class="scr" id="main">
+  <div class="lcol">
+    <div class="gpu-banner" id="gpuBanner" hidden><span class="i">&#xE7BA;</span><span id="gpuText"></span></div>
+
+    <section class="tile hero dotbg" id="hero">
+      <svg class="dm big" id="heroNum" data-h="40" aria-hidden="true"></svg>
+      <div class="htext">
+        <div class="t1" id="heroT1"></div>
+        <div class="t2" id="heroT2"></div>
+      </div>
+      <div class="tasks">
+        <button class="task" id="taskSubs" role="switch" aria-checked="true"><span class="i">&#xE7F0;</span><span class="nm" data-key="task.subs"></span><span class="sw"></span></button>
+        <button class="task" id="taskWm" role="switch" aria-checked="false"><span class="i">&#xE75C;</span><span class="nm" data-key="task.wm"></span><span class="sw"></span></button>
+      </div>
+    </section>
+
+    <!-- the big preview: the loaded video's frame with the chosen subtitle look and the watermark boxes; the drop zone while empty -->
+    <section class="tile stagepv" id="stagePv">
+      <div class="pvframe" id="pv" hidden>
+        <img id="pvImg" alt="" draggable="false">
+        <div id="pvBoxes"></div>
+        <span class="cap" id="pvCap"></span>
+      </div>
+      <span class="lbl" id="pvLbl" hidden></span>
+      <button class="pvedit" id="pvEdit" hidden><span class="i">&#xE75C;</span><span id="pvEditText"></span></button>
+      <button class="drop" id="drop"><span class="dropin"><span class="i">&#xE710;</span><span data-l="drop"></span><span class="dsub" id="dropSub"></span></span></button>
+      <div class="runbar" id="runBar">
+        <div class="rtop"><span class="fname" id="runName"></span><span class="pct" id="runPct"></span></div>
+        <div class="pipe" id="pipe"></div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <div class="meta" id="meta"></div>
+      </div>
+    </section>
+
+    <section class="tile q" id="queue">
+      <div class="menu" id="menu" role="menu" hidden>
+        <button role="menuitem" id="mOpenOut"><span class="i">&#xE8B7;</span><span data-key="btn.open_output"></span></button>
+        <button role="menuitem" id="mClear"><span class="i">&#xE74D;</span><span data-key="videos.clear"></span></button>
+        <button role="menuitem" id="mLog"><span class="i">&#xE9F9;</span><span data-key="btn.open_log"></span></button>
+      </div>
+      <div class="qh" id="qHead"><span class="n" data-l="queue"></span><span class="c" id="qCount"></span></div>
+      <div class="rows" id="rows" tabindex="0" role="listbox" aria-multiselectable="false"></div>
+      <div class="save">
+        <button class="ib i" id="addBtn" aria-label="Add videos">&#xE710;</button>
+        <button class="ib i" id="moreBtn" aria-haspopup="menu" aria-expanded="false" aria-label="More">&#xE712;</button>
+        <span class="vsep"></span>
+        <span class="i">&#xE8B7;</span><span data-l="save_to"></span><b id="saveWhere"></b>
+        <span class="msg" id="msg" role="status" aria-live="polite"></span>
+        <button class="lnk2" id="saveChange" data-l="change"></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="rcol">
+    <section class="tile lp" id="langPanel">
+      <div class="hd"><span class="n" data-l="tracks"></span></div>
+      <div class="lr hdr"><span></span><span data-key="subs.language"></span><span data-key="subs.font"></span><span><span data-key="subs.size"></span></span><span data-l="default"></span></div>
+      <div id="trackRows"></div>
+      <select class="addl" id="addLang" aria-label="Add language"></select>
+      <div class="lpsp"></div>
+      <div class="freshrow"><label class="fresh"><input type="checkbox" id="fresh"><span class="cbx"></span><span id="freshText"></span></label></div>
+      <button class="ft" id="provLine"><span class="ok" id="provDot"></span><span data-l="translation_line"></span><b id="provText"></b><span class="sp"></span><span class="i chev">&#xE76C;</span></button>
+    </section>
+    <div class="cta">
+      <button class="go" id="startBtn"><span data-key="btn.start"></span></button>
+      <button class="go run" id="pauseBtn"><span class="i" id="pauseIco">&#xE769;</span><span id="pauseText"></span></button>
+      <button class="round i run" id="cancelBtn" aria-label="Cancel">&#xE711;</button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ SETTINGS ============ -->
+<section class="scr" id="set">
+  <nav class="nav">
+    <div class="ttl"><button class="circ i" id="setBack" aria-label="Back">&#xE72B;</button><span data-l="settings"></span></div>
+    <button class="nv" data-page="general"><span class="i">&#xE713;</span><span data-l="general"></span></button>
+    <button class="nv" data-page="translation"><span class="i">&#xE8C1;</span><span data-l="translation_service"></span></button>
+    <button class="nv" data-page="watermark"><span class="i">&#xE75C;</span><span data-key="task.wm"></span></button>
+    <button class="nv" data-page="about"><span class="i">&#xE946;</span><span data-l="about"></span></button>
+  </nav>
+
+  <div class="pane" data-pane="general">
+    <div class="card">
+      <div class="ct" data-l="output_place"></div>
+      <button class="opt" data-out="beside"><span class="rd"></span><span data-key="output.beside"></span></button>
+      <button class="opt" data-out="folder"><span class="rd"></span><span data-l="out_folder"></span></button>
+      <div class="fld"><div class="inp"><input id="folderBox" spellcheck="false" aria-label="Output folder"><button class="mini" id="browseBtn" data-key="output.browse"></button></div></div>
+      <div class="note" id="namingNote"></div>
+    </div>
+    <div class="card">
+      <div class="ct" data-key="ui.language"></div>
+      <div class="seg" id="uiSeg"><button data-ui="en">English</button><button data-ui="zh-Hans">简体中文</button></div>
+      <div class="ct" style="margin-top:18px" data-l="gpu"></div>
+      <div class="okline" id="gpuLine"><span class="ok"></span><span id="gpuState"></span></div>
+      <div class="note" data-l="gpu_note"></div>
+    </div>
+  </div>
+
+  <div class="pane" data-pane="translation">
+    <div class="card span2">
+      <div class="ct" id="provHead"></div><div class="cs" id="provIntro"></div>
+      <div id="provList"></div>
+    </div>
+    <div class="card">
+      <div class="ct" data-l="model_url"></div>
+      <div class="fld"><div class="lb"><span data-key="setup.model"></span></div>
+        <div class="inp"><input id="modelBox" list="modelList" spellcheck="false" aria-label="Model"><datalist id="modelList"></datalist><button class="mini" id="refreshModels" data-l="refresh_list"></button></div>
+        <div class="note" id="modelHint"></div></div>
+      <div class="fld"><div class="lb"><span data-key="setup.base_url"></span></div>
+        <div class="inp" id="urlWrap"><input id="urlBox" spellcheck="false" aria-label="Base URL"></div></div>
+    </div>
+    <div class="card">
+      <div class="ct" data-l="api_key"></div>
+      <div class="fld"><div class="lb"><span data-key="setup.key"></span><span style="flex:1"></span><button class="lnk" id="keyLink" data-l="where_key"></button></div>
+        <div class="inp"><input id="keyBox" type="password" spellcheck="false" autocomplete="off" aria-label="API key"></div></div>
+      <div class="okline" id="testLine" hidden><span class="ok"></span><span id="testText"></span></div>
+      <div class="btns"><button class="btn w" id="testSave" data-key="setup.test_save"></button><button class="btn" id="provLater"></button></div>
+    </div>
+  </div>
+
+  <div class="pane" data-pane="watermark">
+    <div class="card">
+      <div class="ct" data-key="section.batch"></div><div class="cs" data-l="batch_sub"></div>
+      <button class="opt" data-batch="reuse"><span class="rd"></span><span data-l="batch_reuse"></span></button>
+      <button class="opt" data-batch="each"><span class="rd"></span><span data-l="batch_each"></span></button>
+      <div class="note" data-key="batch.reuse_hint"></div>
+    </div>
+    <div class="card">
+      <div class="ct" data-l="wm_quality"></div><div class="cs" data-l="wm_quality_sub"></div>
+      <button class="opt" data-quality="lossless"><span class="rd"></span><span data-l="q_lossless"></span><span class="sub" data-l="q_lossless_sub"></span></button>
+      <button class="opt" data-quality="size"><span class="rd"></span><span data-l="q_size"></span><span class="sub" data-l="q_size_sub"></span></button>
+    </div>
+    <div class="card">
+      <div class="ct" data-l="logos"></div>
+      <label class="opt chk"><input type="checkbox" id="logoSet"><span class="cbx"></span><span data-key="wm.logo"></span></label>
+      <div class="note" data-l="logo_note"></div>
+    </div>
+  </div>
+
+  <div class="pane" data-pane="about">
+    <div class="card">
+      <div class="ct">Tiro</div>
+      <div class="note" data-key="app.tagline"></div>
+      <div class="note" id="homeNote"></div>
+      <div class="btns"><button class="btn w" id="aboutLog" data-key="btn.open_log"></button><button class="btn" id="aboutOut" data-key="btn.open_output"></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WATERMARK EDITOR ============ -->
+<section class="scr" id="wm">
+  <section class="tile stage">
+    <div class="top"><button class="circ i" id="wmBack" aria-label="Back">&#xE72B;</button><span class="fn" id="wmName"></span><span class="k" id="wmPos"></span><span class="sp"></span></div>
+    <div class="k info" id="wmInfo" role="status" aria-live="polite"></div>
+    <div class="cvwrap" id="cvwrap">
+      <div class="cv" id="cv" tabindex="0" aria-label="Watermark boxes">
+        <img id="frame" alt="" draggable="false">
+        <div id="boxes"></div>
+        <div class="drawhint" id="drawHint" hidden></div>
+      </div>
+      <div class="cmp" id="cmp" hidden>
+        <figure><figcaption data-key="wm.before"></figcaption><img id="cmpA" alt=""></figure>
+        <figure><figcaption><span data-key="wm.after"></span><span class="k" id="cmpT"></span></figcaption><img id="cmpB" alt=""></figure>
+        <div class="loading" id="cmpLoad" data-key="wm.compare_loading"></div>
+      </div>
+    </div>
+    <div class="tl" id="tl" tabindex="0" role="slider" aria-label="Timeline"><div class="trk"></div><div class="pl" id="tlFill"></div><div id="tlMarks"></div><div class="ph" id="tlHead"></div>
+      <span class="t" style="left:0">0:00:00</span><span class="t now" id="tlNow"></span><span class="t" style="right:0" id="tlEnd"></span></div>
+    <div class="chips" id="chips"></div>
+  </section>
+  <aside class="side">
+    <div class="card">
+      <div class="ct" data-l="this_batch"></div>
+      <div class="seg" id="wmSeg"><button data-batch="reuse" data-l="seg_reuse"></button><button data-batch="each" data-l="seg_each"></button></div>
+    </div>
+    <div class="card tools">
+      <div class="ct" data-l="boxes"></div>
+      <button class="tool" id="tDraw" aria-pressed="false"><span class="i">&#xE710;</span><span data-l="draw_box"></span><span class="kb">Esc</span></button>
+      <button class="tool" id="tDel"><span class="i">&#xE74D;</span><span data-l="delete_box"></span><span class="kb">Delete</span></button>
+      <button class="tool" id="tRedetect"><span class="i">&#xE72C;</span><span data-key="wm.redetect"></span></button>
+      <button class="tool" id="tNext"><span class="i">&#xE893;</span><span data-l="next_change"></span><span class="kb">N</span></button>
+      <button class="tool" id="tCompare" aria-pressed="false"><span class="i">&#xE8A9;</span><span data-l="compare"></span></button>
+      <button class="tool" id="tTrial"><span class="i">&#xE768;</span><span data-l="trial"></span></button>
+      <label class="tool chk"><input type="checkbox" id="logoWm"><span class="cbx"></span><span data-key="wm.logo"></span></label>
+      <div class="note" data-l="wm_help"></div>
+    </div>
+    <div class="cta"><button class="go" id="wmGo" data-l="confirm_go"></button></div>
+  </aside>
+</section>
+
+<div class="tipbox" id="tipbox" role="tooltip" hidden></div>
+<div class="toast" id="toast" role="alertdialog" hidden><div id="toastText"></div><div class="toastbtns"><button class="btn" id="toastFix" hidden></button><button class="btn w" id="toastOk">OK</button></div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
